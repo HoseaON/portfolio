@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hosea Nyerere — Frontend Developer & Visual Designer, Nairobi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15120F;
+    --ink-raised:#1D1712;
+    --paper:#F4EDE1;
+    --paper-dim:#C9BFAE;
+    --ember:#C1442D;
+    --turmeric:#D9A441;
+    --stone:#8C8377;
+    --line: rgba(244,237,225,0.14);
+    --radius: 3px;
+    --max: 920px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:var(--turmeric); text-decoration:none;}
+  a:hover{color:var(--ember);}
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--turmeric);
+    outline-offset:3px;
+  }
+
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 24px;}
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-size:12px;
+  }
+
+  header.site{
+    position:sticky; top:0; z-index:20;
+    background:rgba(21,18,15,0.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  header.site .bar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+  }
+  header.site .name{
+    font-family:'Zilla Slab', serif;
+    font-weight:600;
+    font-size:17px;
+    color:var(--paper);
+  }
+  nav.site-nav{display:flex; gap:22px;}
+  nav.site-nav a{color:var(--paper-dim); font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase;}
+  nav.site-nav a:hover{color:var(--turmeric);}
+
+  /* Hero */
+  .hero{padding:88px 0 56px;}
+  .eyebrow{color:var(--turmeric); margin-bottom:18px;}
+  h1{
+    font-family:'Zilla Slab', serif;
+    font-weight:700;
+    font-size:clamp(34px, 5.4vw, 56px);
+    line-height:1.08;
+    margin:0 0 22px;
+    color:var(--paper);
+    max-width:14ch;
+  }
+  .hero p.lede{
+    font-size:17px;
+    color:var(--paper-dim);
+    max-width:56ch;
+    margin:0 0 40px;
+  }
+
+  .palette-strip{
+    display:flex;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    max-width:560px;
+  }
+  .swatch{
+    flex:1;
+    padding:16px 14px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+  }
+  .swatch .label{display:block; letter-spacing:0.06em; text-transform:uppercase; opacity:0.85; margin-bottom:26px;}
+  .swatch .hex{display:block; font-weight:500;}
+  .swatch.ink{background:#0E0C0A; color:var(--paper);}
+  .swatch.ember{background:var(--ember); color:#FBEDE8;}
+  .swatch.turmeric{background:var(--turmeric); color:#241804;}
+
+  /* About */
+  section{padding:64px 0; border-top:1px solid var(--line);}
+  h2{
+    font-family:'Zilla Slab', serif;
+    font-size:26px;
+    font-weight:600;
+    color:var(--paper);
+    margin:0 0 28px;
+  }
+  .about-grid{display:grid; grid-template-columns: 1.1fr 1fr; gap:48px;}
+  .about-grid p{color:var(--paper-dim); font-size:15.5px; max-width:52ch;}
+
+  .toolkit{display:grid; grid-template-columns: repeat(3, 1fr); gap:20px;}
+  .toolkit .col .col-title{color:var(--turmeric); margin-bottom:10px;}
+  .toolkit .col ul{list-style:none; margin:0; padding:0; font-size:14px; color:var(--paper-dim);}
+  .toolkit .col li{padding:4px 0; border-bottom:1px dashed var(--line);}
+
+  /* Work / case studies */
+  .ticket{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--ink-raised);
+    padding:28px 28px 30px;
+    margin-bottom:24px;
+  }
+  .ticket:last-child{margin-bottom:0;}
+  .ticket-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    border-bottom:1px solid var(--line);
+    padding-bottom:16px; margin-bottom:18px;
+    flex-wrap:wrap; gap:8px;
+  }
+  .ticket-head .case-no{color:var(--stone);}
+  .ticket-head h3{
+    font-family:'Zilla Slab', serif;
+    font-size:22px;
+    font-weight:600;
+    margin:0;
+    color:var(--paper);
+  }
+  .ticket-meta{
+    display:grid;
+    grid-template-columns: 100px 1fr;
+    row-gap:10px;
+    font-size:14.5px;
+    color:var(--paper-dim);
+    margin-bottom:18px;
+  }
+  .ticket-meta dt{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--stone);
+  }
+  .ticket-meta dd{margin:0;}
+  .chip-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    padding:4px 9px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    color:var(--paper-dim);
+  }
+
+  /* Contact */
+  .contact-row{display:flex; flex-wrap:wrap; gap:28px; align-items:baseline;}
+  .contact-row a{font-size:16px;}
+  footer{padding:40px 0 60px; color:var(--stone); font-size:13px;}
+
+  @media (max-width: 720px){
+    .about-grid{grid-template-columns:1fr; gap:28px;}
+    .toolkit{grid-template-columns:1fr 1fr;}
+    .ticket-meta{grid-template-columns:84px 1fr;}
+    nav.site-nav{gap:14px;}
+  }
+  @media (max-width: 480px){
+    .toolkit{grid-template-columns:1fr;}
+    .palette-strip{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <span class="name">Hosea Nyerere</span>
+    <nav class="site-nav">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow mono">Frontend Developer — Visual & Brand Designer · Nairobi, Kenya</p>
+    <h1>Brand systems built to spec — then actually built.</h1>
+    <p class="lede">I take a brand from Figma file to production code, keeping the same palette, spacing, and intent at every step. Recent work spans visual identity design and the frontend that ships it.</p>
+
+    <div class="palette-strip" aria-label="Signature palette from recent brand work">
+      <div class="swatch ink">
+        <span class="label">Ink</span>
+        <span class="hex">#15120F</span>
+      </div>
+      <div class="swatch ember">
+        <span class="label">Ember</span>
+        <span class="hex">#C1442D</span>
+      </div>
+      <div class="swatch turmeric">
+        <span class="label">Turmeric</span>
+        <span class="hex">#D9A441</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="wrap">
+    <h2>Selected work</h2>
+
+    <article class="ticket">
+      <div class="ticket-head">
+        <h3>ChiemoFoods</h3>
+        <span class="case-no mono">Case 01</span>
+      </div>
+      <dl class="ticket-meta">
+        <dt>Brief</dt>
+        <dd>A Nairobi food-delivery brand needed a distinct, appetite-driven identity and a site that matched it exactly.</dd>
+        <dt>Role</dt>
+        <dd>Visual identity design &amp; frontend build</dd>
+        <dt>Process</dt>
+        <dd>Built the palette, type, and UI system in Figma, kept as the single source of truth throughout, then implemented it directly in HTML/CSS.</dd>
+      </dl>
+      <div class="chip-row">
+        <span class="chip">Figma</span>
+        <span class="chip">HTML/CSS</span>
+        <span class="chip">Visual identity</span>
+        <span class="chip">Design system</span>
+      </div>
+    </article>
+
+    <article class="ticket">
+      <div class="ticket-head">
+        <h3>Kula</h3>
+        <span class="case-no mono">Case 02</span>
+      </div>
+      <dl class="ticket-meta">
+        <dt>Brief</dt>
+        <dd>A concept food-delivery app for the Kenyan market, from browsing to doorstep.</dd>
+        <dt>Role</dt>
+        <dd>Product &amp; UX/UI design</dd>
+        <dt>Process</dt>
+        <dd>Mapped the end-to-end user flows, then designed the full set of UI screens in Figma.</dd>
+      </dl>
+      <div class="chip-row">
+        <span class="chip">Figma</span>
+        <span class="chip">UX flows</span>
+        <span class="chip">Mobile UI</span>
+      </div>
+    </article>
+  </section>
+
+  <section id="about" class="wrap">
+    <h2>About &amp; toolkit</h2>
+    <div class="about-grid">
+      <p>I work across both sides of the handoff — the Figma file and the code it becomes. That's meant fewer surprises for clients: what's approved in design review is what ships, down to the spacing and the palette. I run projects through structured, ticket-based workflows, so scope and "done" criteria are clear from the start.</p>
+
+      <div class="toolkit">
+        <div class="col">
+          <p class="col-title mono">Design</p>
+          <ul>
+            <li>Figma</li>
+            <li>Canva</li>
+            <li>Visual identity</li>
+            <li>UI systems</li>
+          </ul>
+        </div>
+        <div class="col">
+          <p class="col-title mono">Build</p>
+          <ul>
+            <li>HTML / CSS</li>
+            <li>JavaScript / TS</li>
+            <li>React</li>
+            <li>Git</li>
+          </ul>
+        </div>
+        <div class="col">
+          <p class="col-title mono">Process</p>
+          <ul>
+            <li>ClickUp</li>
+            <li>Slack</li>
+            <li>Client handoff</li>
+            <li>Spec-accurate QA</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap">
+    <h2>Contact</h2>
+    <div class="contact-row">
+      <a href="mailto:hoseanyerere@gmail.com">hoseanyerere@gmail.com</a>
+      <a href="tel:+254703734272">+254 703 734 272</a>
+      <a href="https://www.linkedin.com/in/hosea-nyerere-63382333b" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p class="mono">Nairobi, Kenya · Open to freelance &amp; project-based work</p>
+</footer>
+
+</body>
+</html>
